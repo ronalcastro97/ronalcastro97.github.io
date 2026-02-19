@@ -94,8 +94,8 @@ import foto from '../assets/foto_ronal.jpg';
 
   .photo-border {
     position: relative;
-    width: 220px;
-    height: 220px;
+    width: clamp(160px, 40vw, 220px);
+    height: clamp(160px, 40vw, 220px);
     border-radius: 50%;
     padding: 4px;
     background: var(--gradient-primary);
@@ -200,6 +200,17 @@ import foto from '../assets/foto_ronal.jpg';
       &:hover {
         color: var(--clr-primary);
         transform: translateY(-3px);
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-ctas {
+      flex-direction: column;
+      width: 100%;
+
+      & .btn {
+        justify-content: center;
       }
     }
   }
