@@ -1,0 +1,40 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import projects from '../data/projects.json';
+---
+
+<section id="proyectos">
+  <div class="container">
+    <h2 class="section-title">Proyectos</h2>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          category={project.category}
+          technologies={project.technologies}
+          github={project.github}
+          demo={project.demo}
+          image={project.image}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: 1fr;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

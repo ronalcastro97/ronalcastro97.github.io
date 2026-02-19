@@ -1,0 +1,52 @@
+[
+  {
+    "id": "tienda-toyota",
+    "title": "Tienda Toyota",
+    "description": "Catalogo web interactivo de vehiculos Toyota con filtros, carrito de compras y diseno responsive. Construido con React y Tailwind CSS.",
+    "category": "Frontend",
+    "technologies": ["React", "Vite", "Tailwind CSS"],
+    "github": "https://github.com/ronalcastro97/tienda_toyota",
+    "demo": "https://tienda-toyota.vercel.app",
+    "image": "/projects/tienda-toyota.png"
+  },
+  {
+    "id": "sabor-antioqueno",
+    "title": "Sabor Antioqueno Menu",
+    "description": "Menu digital para restaurante con generacion de codigo QR, navegacion por categorias y diseno optimizado para dispositivos moviles.",
+    "category": "Frontend",
+    "technologies": ["React 19", "Vite", "QR Code"],
+    "github": "https://github.com/ronalcastro97/sabor-antioqueno-menu",
+    "demo": "https://sabor-antioqueno-menu.vercel.app",
+    "image": "/projects/sabor-antioqueno.png"
+  },
+  {
+    "id": "analisis-pandemia",
+    "title": "Analisis Internet Pandemia",
+    "description": "Dashboard interactivo que analiza el impacto de la pandemia en el uso de internet a nivel global, con visualizaciones dinamicas y filtros por region.",
+    "category": "Data Science",
+    "technologies": ["Python", "Streamlit", "Pandas", "Plotly"],
+    "github": "https://github.com/ronalcastro97/An-lisis_Internet_Pandemia",
+    "demo": "https://pandemiadatos.streamlit.app",
+    "image": "/projects/analisis-pandemia.png"
+  },
+  {
+    "id": "tienda-bicicletas",
+    "title": "Tienda Bicicletas Power BI",
+    "description": "Dashboard de Power BI para una tienda de bicicletas, con analisis de ventas, inventario y metricas de rendimiento usando SQL como fuente de datos.",
+    "category": "Data Analysis",
+    "technologies": ["SQL", "Power BI"],
+    "github": "https://github.com/ronalcastro97/tienda_bicicletas_powerbi",
+    "demo": null,
+    "image": "/projects/tienda-bicicletas.png"
+  },
+  {
+    "id": "portafolio-jupyter",
+    "title": "Portafolio Data Science",
+    "description": "Coleccion de notebooks de Jupyter con proyectos de Machine Learning y analisis de datos, incluyendo modelos de clasificacion y regresion.",
+    "category": "Data Science",
+    "technologies": ["Python", "Scikit-learn", "Jupyter"],
+    "github": "https://github.com/ronalcastro97/Portafolio",
+    "demo": null,
+    "image": "/projects/portafolio-jupyter.png"
+  }
+]

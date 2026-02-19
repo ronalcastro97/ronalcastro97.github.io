@@ -1,0 +1,287 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#sobre-mi', label: 'Sobre Mi' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#habilidades', label: 'Habilidades' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header id="site-header">
+  <div class="header-inner container">
+    <a href="#inicio" class="logo" aria-label="Ir al inicio">
+      <span class="logo-text">RC</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegacion principal">
+      <ul>
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <ThemeToggle />
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="nav-mobile" aria-label="Navegacion movil" hidden>
+    <ul>
+      {navLinks.map((link) => (
+        <li><a href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--clr-header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid color-mix(in oklch, var(--clr-border) 50%, transparent);
+    transition: transform var(--transition-base), background var(--transition-base);
+
+    &.hidden {
+      transform: translateY(-100%);
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+  }
+
+  /* Logo */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: var(--fs-md);
+  }
+
+  .logo-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* Desktop nav */
+  .nav-desktop {
+    & ul {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    & a {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--clr-text-secondary);
+      padding: 0.25rem 0;
+      position: relative;
+      transition: color var(--transition-fast);
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gradient-primary);
+        border-radius: 1px;
+        transition: width var(--transition-base);
+      }
+
+      &:hover {
+        color: var(--clr-text);
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* Hamburger */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    background: var(--clr-surface);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+
+    &:hover {
+      background: var(--clr-surface-hover);
+    }
+  }
+
+  .hamburger {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--clr-text);
+    border-radius: 2px;
+    position: relative;
+    transition: background var(--transition-fast);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--clr-text);
+      border-radius: 2px;
+      transition: transform var(--transition-base);
+    }
+
+    &::before {
+      top: -6px;
+    }
+
+    &::after {
+      top: 6px;
+    }
+  }
+
+  .menu-toggle[aria-expanded="true"] .hamburger {
+    background: transparent;
+
+    &::before {
+      transform: rotate(45deg) translate(4px, 4px);
+    }
+
+    &::after {
+      transform: rotate(-45deg) translate(4px, -4px);
+    }
+  }
+
+  /* Mobile menu */
+  .nav-mobile {
+    padding: var(--space-md);
+    background: var(--clr-surface);
+    border-top: 1px solid var(--clr-border);
+
+    &[hidden] {
+      display: none;
+    }
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    & a {
+      display: block;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--fs-base);
+      font-weight: 500;
+      color: var(--clr-text-secondary);
+      border-radius: var(--border-radius);
+      transition: background var(--transition-fast), color var(--transition-fast);
+
+      &:hover {
+        background: var(--clr-surface-hover);
+        color: var(--clr-text);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const header = document.getElementById('site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (!header || !menuToggle || !mobileMenu) return;
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.hidden = expanded;
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.hidden = true;
+      });
+    });
+
+    // Hide header on scroll down, show on scroll up
+    let lastScroll = 0;
+    const SCROLL_THRESHOLD = 50;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+
+      if (currentScroll <= 0) {
+        header.classList.remove('hidden');
+        return;
+      }
+
+      if (currentScroll > lastScroll && currentScroll > SCROLL_THRESHOLD) {
+        header.classList.add('hidden');
+        // Close mobile menu when hiding header
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.hidden = true;
+      } else if (currentScroll < lastScroll) {
+        header.classList.remove('hidden');
+      }
+
+      lastScroll = currentScroll;
+    }, { passive: true });
+  });
+</script>
